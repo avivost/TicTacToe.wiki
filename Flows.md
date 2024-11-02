@@ -48,8 +48,22 @@ This code provides robust control over the `MonoBehaviour` lifecycle, ensuring o
 
 
 
-# Placing a Marker On the board:
-The way we place a marker on the board depends a bit on the view, but as most of the logic is in the controller, it should be relatively the same.
+# Placing a Marker On the board
+The way we place a marker on the board depends a bit on the view, but as most of the logic is in the controller, it should be relatively the same,
+In this flow I will focus on the `TextBoardView` flow.
+this is the besic mvc flow we follow (lecture number 9, slide 12) :
+![image](https://github.com/user-attachments/assets/f8c225c0-8960-4e3d-a0b2-e05091ec612c)
+
+and this is the flow in our code
+![image](https://github.com/user-attachments/assets/bd5f93b0-ce02-4d3d-bf1e-1c166c2fa4d9)
+
+
+- The flow begins in the view layer, which uses the base abstract view class (`BaseBoardView`) to manage the request process.
+- The coordinates are obtained through `TextBoardView.TryGetPlayerInputInternal` and then returned to `BaseBoardView.GetPlayerInput`.
+- `BaseBoardView.GetPlayerInput` then calls the Controller, which manipulates the model and triggers a view re-draw.
+- Importantly, the implementation details are entirely abstracted from the view layer. This design allows us to refactor the controller logic or modify the model without affecting the view logic.
+- Additionally, since all layers rely on abstractions rather than concrete implementations (following the *Dependency Inversion* principle from *SOLID*), we can replace any part of the game, such as the controller or view, without breaking other components.
+
 
 
 
