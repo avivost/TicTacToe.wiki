@@ -1,1 +1,1 @@
-a
+[flows info](https://github.com/avivost/TicTacToe/wiki/Flows)
