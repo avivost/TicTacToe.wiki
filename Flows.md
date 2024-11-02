@@ -48,5 +48,10 @@ This code provides robust control over the `MonoBehaviour` lifecycle, ensuring o
 
 
 
+# Placing a Marker On the board:
+The way we place a marker on the board depends a bit on the view, but as most of the logic is in the controller, it should be relatively the same.
+
+
+
 
 
